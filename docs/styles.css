@@ -592,8 +592,22 @@ span code {
 
 .footer-links {
   display: flex;
+  align-items: center;
   gap: 1.15rem;
   flex-wrap: wrap;
+}
+
+.footer-github {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.footer-github:hover {
+  color: var(--purple);
+  text-decoration: none;
 }
 
 /* Native Modal Dialog: "deClaude my Stack" */

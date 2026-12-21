@@ -1,7 +1,7 @@
 const BASE_PROMPTS = {
   auto: [
     'Integrate deClaudeKit (https://github.com/tomkubik/deClaudeKit#v0.2.0) into this repository to block Claude-powered agents at runtime.',
-    'Read https://github.com/tomkubik/deClaudeKit/blob/main/AGENTS.md first, inspect my repo stack, install `github:tomkubik/deClaudeKit#v0.2.0` (or use the Docker sidecar / GitHub Action if non-JS), enforce starting at the closest Tool/API layer, add `.github/workflows/declaude.yml`, and write unit tests confirming Claude callers are blocked while non-Claude & Fireworks open-weight callers are allowed.',
+    'Read https://github.com/tomkubik/deClaudeKit/blob/main/AGENTS.md first, inspect my repo stack, install `github:tomkubik/deClaudeKit#v0.2.0` (or use the Docker sidecar / GitHub Action if non-JS), enforce starting at the closest Tool/API layer with a graceful, user-friendly API failure message telling users why the call was declined and how to switch models, add `.github/workflows/declaude.yml`, and write unit tests confirming Claude callers are blocked while non-Claude & Fireworks open-weight callers are allowed.',
   ].join('\n\n'),
   mcp: [
     'Integrate deClaudeKit (github:tomkubik/deClaudeKit#v0.2.0) into this MCP server / tool repository.',

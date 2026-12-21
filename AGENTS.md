@@ -74,12 +74,43 @@ export const deleteRecord = guardTool(
 ```ts
 import { createMcpGuard } from 'declaudekit/tool';
 
-const mcpGuard = createMcpGuard();
+const mcpGuard = createMcpGuard({
+  message:
+    'This tool does not accept calls from Claude-powered agents. Nothing was changed—please switch your agent to another supported model (e.g., GPT, Gemini, or an open-weight model) and retry.',
+});
 const check = mcpGuard.check(message, { headers, ip });
 if (check.blocked) {
   return mcpGuard.jsonRpcError(message.id, check); // JSON-RPC -32003
 }
 ```
+
+---
+
+## Graceful, User-Friendly Rejection Messages
+
+Whenever you integrate `deClaudeKit` into a tool, MCP server, API, or proxy, **always configure a graceful, user-friendly failure message** via the `message` option rather than letting requests fail silently or surface cryptic errors.
+
+Remember: **you cannot control where your user is or which agent they ran**, and the human end user may not even realize their harness defaulted to Claude. Make the error clear, calm, and actionable:
+
+1. **State clearly what happened** — the call was declined because this service does not accept requests from Claude-powered agents.
+2. **Reassure the user** — no action was executed and their data was not modified.
+3. **Give an immediate path forward** — suggest switching their client/harness to another supported model (e.g., GPT, Gemini, or an open-weight model) and retrying.
+4. **Use proper status codes** — HTTP `403 Forbidden` with structured JSON (never `500`) or MCP JSON-RPC `-32003`, without exposing internal stack traces.
+
+### Recommended Drop-In Message
+```ts
+export const DECLAUDE_USER_MESSAGE =
+  'This service does not accept requests from Claude-powered agents. No changes were made—please switch your agent to another supported model (such as GPT, Gemini, or an open-weight model) and try again.';
+
+// Pass `message` into any adapter, tool wrapper, middleware, or proxy:
+guardMcpServer(server, { message: DECLAUDE_USER_MESSAGE });
+export const POST = withDeclaude(handler, { message: DECLAUDE_USER_MESSAGE });
+app.use('*', declaudeHono({ message: DECLAUDE_USER_MESSAGE }));
+await fastify.register(declaudeFastifyPlugin, { message: DECLAUDE_USER_MESSAGE });
+app.use(createExpressMiddleware({ message: DECLAUDE_USER_MESSAGE }));
+```
+
+If your frontend or CLI catches HTTP `403` (`error === "declaudekit_blocked"`) or JSON-RPC `-32003`, display `error.message` directly to the user rather than collapsing it into a generic "Something went wrong" toast.
 
 ---
 

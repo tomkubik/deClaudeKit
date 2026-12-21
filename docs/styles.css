@@ -596,7 +596,7 @@ span code {
   flex-wrap: wrap;
 }
 
-/* Native Modal Dialog: "deClaude My Repo" */
+/* Native Modal Dialog: "deClaude my Stack" */
 dialog.prompt-dialog {
   width: min(720px, calc(100vw - 1.5rem));
   max-height: calc(100vh - 2rem);

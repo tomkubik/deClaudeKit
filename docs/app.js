@@ -124,7 +124,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // "deClaude My Repo" modal dialog
+  // "deClaude my Stack" modal dialog
   const dialog = document.getElementById('declaude-dialog');
   const closeBtn = document.getElementById('close-dialog');
   const promptEl = document.getElementById('prompt-text');

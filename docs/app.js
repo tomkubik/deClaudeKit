@@ -74,6 +74,15 @@ async function copyText(text) {
   return ok;
 }
 
+function track(eventName, params = {}) {
+  if (typeof window.dkTrack === 'function') {
+    window.dkTrack(eventName, params);
+  } else {
+    window.__dkEventQueue = window.__dkEventQueue || [];
+    window.__dkEventQueue.push([eventName, params]);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   // Respect prefers-reduced-motion on autoplay demo video
   const demoVideo = document.getElementById('demo-video');
@@ -81,6 +90,16 @@ document.addEventListener('DOMContentLoaded', () => {
     demoVideo.removeAttribute('autoplay');
     demoVideo.pause();
   }
+
+  // Track outbound link clicks (GitHub repo, AGENTS.md, rules, license)
+  document.querySelectorAll('a[target="_blank"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      track('outbound_click', {
+        destination: link.getAttribute('href') || '',
+        label: (link.textContent || link.getAttribute('aria-label') || '').trim(),
+      });
+    });
+  });
 
   // Provider table tier filter
   const filterButtons = document.querySelectorAll('.filter-btn');
@@ -93,6 +112,7 @@ document.addEventListener('DOMContentLoaded', () => {
       rows.forEach((row) => {
         row.hidden = target !== 'all' && row.getAttribute('data-tier') !== target;
       });
+      track('filter_providers', { tier: target || 'all' });
     });
   });
 
@@ -113,6 +133,7 @@ document.addEventListener('DOMContentLoaded', () => {
         panel.classList.toggle('is-active', match);
         panel.hidden = !match;
       });
+      track('switch_integration_tab', { tab: targetId || '' });
     });
   });
 
@@ -123,6 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const el = targetId ? document.getElementById(targetId) : null;
       if (!el) return;
       const ok = await copyText(el.textContent ?? '');
+      track('copy_snippet', { target_id: targetId || '' });
       const original = btn.textContent;
       btn.textContent = ok ? 'Copied' : 'Select & copy';
       setTimeout(() => {
@@ -166,6 +188,8 @@ document.addEventListener('DOMContentLoaded', () => {
     trigger.addEventListener('click', () => {
       statusEl.textContent = '';
       cliOutEl.hidden = true;
+      const location = trigger.closest('header') ? 'header' : 'hero';
+      track('open_declaude_modal', { location });
       dialog.showModal();
     });
   });
@@ -180,11 +204,13 @@ document.addEventListener('DOMContentLoaded', () => {
       promptEl.value = BASE_PROMPTS[layer] ?? BASE_PROMPTS.auto;
       statusEl.textContent = '';
       cliOutEl.hidden = true;
+      track('select_prompt_layer', { layer });
     });
   });
 
   copyPromptBtn?.addEventListener('click', async () => {
     const ok = await copyText(promptEl.value);
+    track('copy_prompt', { ok });
     statusEl.textContent = ok
       ? 'Prompt copied to clipboard.'
       : 'Select the prompt above and press Cmd/Ctrl+C.';
@@ -213,6 +239,11 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.append(name, kind);
       btn.addEventListener('click', async () => {
         const prompt = promptEl.value.trim();
+        track('launch_harness', {
+          harness_id: h.id,
+          harness_name: h.name,
+          mode: h.mode,
+        });
         if (h.mode === 'uri') {
           await copyText(prompt);
           const href = h.url(prompt);

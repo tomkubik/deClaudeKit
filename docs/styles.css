@@ -210,6 +210,10 @@ textarea {
   background: var(--surface-alt);
 }
 
+.btn-icon {
+  padding: 0.6rem 0.72rem;
+}
+
 /* Hero */
 .hero {
   padding: 4.5rem 1.25rem 3.25rem;

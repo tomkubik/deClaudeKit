@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <title>deClaudeKit — Runtime Enforcement to Block Claude Agents</title>
+    <meta
+      name="description"
+      content="Zero-dependency TypeScript library to detect and block Claude-powered agents across tool, MCP, HTTP edge, model router, direct provider, and harness layers."
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top">
+          <span class="brand-mark" aria-hidden="true">⊘</span>
+          <span>deClaudeKit</span>
+        </a>
+        <nav aria-label="Primary navigation" class="nav">
+          <a href="#coverage">Coverage</a>
+          <a href="#rules">Rule Updates</a>
+          <a href="#install">Install</a>
+          <a href="#quickstart">Quick Start</a>
+          <a href="https://github.com/tomkubik/deClaudeKit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero container">
+        <p class="eyebrow">MITNC-1.0 · Zero Runtime Dependencies · &lt; 0.1 ms Local Check</p>
+        <h1>Hard runtime enforcement against Claude agents.</h1>
+        <p class="lead">
+          <code>AGENTS.md</code> and <code>robots.txt</code> are polite suggestions.
+          <strong>deClaudeKit</strong> enforces policy in code—pushing detection straight
+          to the <strong>tool layer</strong>, plus MCP servers, HTTP edge middleware,
+          model routers, direct cloud providers, and CI harnesses.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#install">Pull from GitHub</a>
+          <a class="btn btn-secondary" href="https://github.com/tomkubik/deClaudeKit/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Read AGENTS.md</a>
+        </div>
+        <div class="install-pill">
+          <code id="hero-cmd">npm install github:tomkubik/deClaudeKit</code>
+          <button type="button" class="copy-btn" data-copy-target="hero-cmd">Copy</button>
+        </div>
+      </section>
+
+      <section class="container section" aria-labelledby="why-title">
+        <h2 id="why-title">Why deClaudeKit?</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Tool-Layer First</h3>
+            <p>
+              Wrap MCP tools, API handlers, and Fetch/Express routes directly with
+              <code>guardTool</code>, <code>createMcpGuard</code>, and edge middleware so
+              Claude callers fail before any side effect executes.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Model Router Aware</h3>
+            <p>
+              Inspects OpenAI Chat Completions, Responses API, and Anthropic Messages
+              schemas—catching <code>models[]</code> fallbacks, <code>toolu_*</code> IDs,
+              and SSE streams on chunk #1.
+            </p>
+          </article>
+          <article class="card">
+            <h3>False-Positive Guarded</h3>
+            <p>
+              Open-weight hosts like Fireworks expose Anthropic-compatible
+              <code>/v1/messages</code> shapes. deClaudeKit checks model identity before
+              blocking wire format alone.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="coverage" class="container section" aria-labelledby="coverage-title">
+        <div class="section-head">
+          <div>
+            <h2 id="coverage-title">Coverage Matrix</h2>
+            <p class="muted">
+              6 enforcement boundaries backed by a scan of the top 20 inference providers.
+            </p>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter provider table">
+            <button type="button" class="filter-btn is-active" data-filter="all">All (20)</button>
+            <button type="button" class="filter-btn" data-filter="tier1">Direct / Cloud</button>
+            <button type="button" class="filter-btn" data-filter="tier2">Routers / Gateways</button>
+            <button type="button" class="filter-btn" data-filter="tier3">No Claude (Neoclouds)</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="provider-table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Provider</th>
+                <th>Tier</th>
+                <th>Offers Claude?</th>
+                <th>Detection Pattern / Note</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr data-tier="tier1">
+                <td>1</td><td>Anthropic (Direct)</td><td>Direct</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>claude-{family}-{ver}</code>, <code>msg_*</code>, <code>toolu_*</code>, <code>anthropic-ratelimit-*</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>2</td><td>Amazon Bedrock</td><td>Cloud</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic.claude-*</code>, <code>{us|eu|ap|global}.anthropic.claude-*</code>, <code>toolu_bdrk_*</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>3</td><td>Google Vertex AI</td><td>Cloud</td><td><span class="badge badge-yes">Yes</span></td>
+                <td>URL path <code>/publishers/anthropic/models/claude-*</code>, <code>@YYYYMMDD</code>, <code>toolu_vrtx_*</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>4</td><td>Azure AI Foundry</td><td>Cloud</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>.services.ai.azure.com/anthropic/v1/messages</code>; resolves custom aliases via response <code>model</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>5</td><td>Snowflake Cortex AI</td><td>Partner</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>claude-opus-5-5</code>, <code>snowflake-cortex/claude-*</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>6</td><td>Databricks Mosaic AI</td><td>Partner</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>system.ai.claude-*</code>, <code>databricks-claude-*</code>, <code>/ai-gateway/anthropic</code></td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>7</td><td>Oracle OCI GenAI</td><td>Partner</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic.claude-*</code> wrapped endpoints</td>
+              </tr>
+              <tr data-tier="tier1">
+                <td>8</td><td>IBM watsonx</td><td>Partner</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic/claude-*</code> in Orchestrate / Foundation Models</td>
+              </tr>
+              <tr data-tier="tier2">
+                <td>9</td><td>OpenRouter</td><td>Router</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic/claude-*</code>, <code>models[]</code> fallbacks, <code>provider</code>, <code>architecture.tokenizer === "Claude"</code></td>
+              </tr>
+              <tr data-tier="tier2">
+                <td>10</td><td>Cloudflare AI Gateway</td><td>Gateway</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>gateway.ai.cloudflare.com/.../anthropic/</code> + native model body</td>
+              </tr>
+              <tr data-tier="tier2">
+                <td>11</td><td>Vercel AI Gateway</td><td>Gateway</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic/claude-*</code> routing strings</td>
+              </tr>
+              <tr data-tier="tier2">
+                <td>12</td><td>Portkey</td><td>Gateway</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>x-portkey-provider: anthropic</code> &amp; <code>x-portkey-config</code> JSON</td>
+              </tr>
+              <tr data-tier="tier2">
+                <td>13</td><td>Requesty</td><td>Router</td><td><span class="badge badge-yes">Yes</span></td>
+                <td><code>anthropic/claude-*</code> &amp; response resolution</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>14</td><td>CoreWeave</td><td>Neocloud</td><td><span class="badge badge-no">No</span></td>
+                <td>Raw GPU infrastructure (H100/B200/GB200), no public Claude API</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>15</td><td>Fireworks AI</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>Explicit false-positive guard: <code>/v1/messages</code> shape allowed for <code>accounts/fireworks/models/*</code></td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>16</td><td>Together AI</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>Open-weight inference &amp; fine-tuning only</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>17</td><td>Groq</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>LPU open-weight models only</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>18</td><td>Cerebras</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>Wafer-scale open-weight models only</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>19</td><td>DeepInfra</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>Open-weight serverless GPUs</td>
+              </tr>
+              <tr data-tier="tier3">
+                <td>20</td><td>Replicate</td><td>Open-weight</td><td><span class="badge badge-no">No</span></td>
+                <td>Open-weight &amp; community models only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="boundary-grid">
+          <div class="mini-card"><strong>Tool &amp; MCP</strong><span><code>clientInfo</code>, <code>_meta</code>, <code>toolu_*</code>, JSON-RPC <code>-32003</code></span></div>
+          <div class="mini-card"><strong>HTTP Edge</strong><span>CIDRs <code>160.79.104.0/21</code>, <code>153.61.208.0/20</code>, <code>ClaudeBot</code>, <code>Claude-User</code>, <code>claude-code/</code></span></div>
+          <div class="mini-card"><strong>Model Routers</strong><span>Chat Completions, Responses API, Messages API, SSE chunk #1 abort</span></div>
+          <div class="mini-card"><strong>Harness / CI</strong><span><code>Co-Authored-By: Claude</code>, <code>@anthropic.com</code>, <code>CLAUDECODE</code> env markers</span></div>
+        </div>
+      </section>
+
+      <section id="rules" class="container section" aria-labelledby="rules-title">
+        <h2 id="rules-title">How Detection Rules Update</h2>
+        <div class="grid-2">
+          <article class="card">
+            <h3>Decoupled <code>rules/rules.v1.json</code></h3>
+            <p>
+              All exact model IDs, family regexes, false-positive exclusions, Anthropic
+              outbound CIDRs, User-Agent tokens, MCP client names, git trailers, and env
+              markers live in a single JSON catalog—not scattered in TypeScript logic.
+            </p>
+            <p class="muted">
+              Bundled directly with the library so cold starts make zero network calls and
+              checks run in under 0.1 ms in memory.
+            </p>
+          </article>
+          <article class="card">
+            <h3>Update Paths (Harvester-Ready)</h3>
+            <ol class="steps">
+              <li>
+                <strong>GitHub Updates (Today):</strong> Run <code>npm update declaudekit</code>
+                to pull the latest bundled <code>rules.v1.json</code> and library code.
+              </li>
+              <li>
+                <strong>Runtime Overrides:</strong> Merge internal aliases or extra CIDRs
+                with <code>mergeRules()</code> and <code>kit.updateRules()</code>.
+              </li>
+              <li>
+                <strong>ETag Hot-Reload (Future Harvester):</strong> Poll a hosted
+                <code>rules.v1.json</code> via <code>refreshRulesFromUrl(url, { etag })</code>
+                when an automated harvester job publishes updates.
+              </li>
+            </ol>
+          </article>
+        </div>
+      </section>
+
+      <section id="install" class="container section" aria-labelledby="install-title">
+        <h2 id="install-title">Pulling the Latest Library from GitHub</h2>
+        <div class="code-card">
+          <div class="code-head">
+            <span>Install &amp; Update Commands</span>
+            <button type="button" class="copy-btn" data-copy-target="install-cmds">Copy</button>
+          </div>
+          <pre><code id="install-cmds"># Install latest from main branch
+npm install github:tomkubik/deClaudeKit
+
+# Pin a specific release tag
+npm install github:tomkubik/deClaudeKit#v0.1.0
+
+# Pull the latest library &amp; rules updates
+npm update declaudekit
+
+# Or clone directly
+git clone https://github.com/tomkubik/deClaudeKit.git</code></pre>
+        </div>
+      </section>
+
+      <section id="quickstart" class="container section" aria-labelledby="qs-title">
+        <h2 id="qs-title">Quick Start by Layer</h2>
+        <div class="tabs" role="tablist" aria-label="Quick start layers">
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="tab-tool">Tool &amp; MCP</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-router">Model Router</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-http">HTTP Edge</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-harness">Harness / CI</button>
+        </div>
+
+        <div id="tab-tool" class="code-card tab-panel is-active" role="tabpanel">
+          <div class="code-head">
+            <span>declaudekit/tool</span>
+            <button type="button" class="copy-btn" data-copy-target="code-tool">Copy</button>
+          </div>
+          <pre><code id="code-tool">import { guardTool, createMcpGuard } from 'declaudekit/tool';
+
+export const runAction = guardTool(async (input: { id: string }, ctx) => {
+  return performAction(input.id);
+});
+
+const mcp = createMcpGuard();
+const check = mcp.check(jsonRpcMessage, { headers, ip });
+if (check.blocked) {
+  return mcp.jsonRpcError(jsonRpcMessage.id, check); // JSON-RPC -32003
+}</code></pre>
+        </div>
+
+        <div id="tab-router" class="code-card tab-panel" role="tabpanel" hidden>
+          <div class="code-head">
+            <span>declaudekit/router</span>
+            <button type="button" class="copy-btn" data-copy-target="code-router">Copy</button>
+          </div>
+          <pre><code id="code-router">import {
+  stripClaudeFromFallbacks,
+  createSseGuardStream,
+  filterModelCatalog,
+} from 'declaudekit/router';
+
+const safeBody = stripClaudeFromFallbacks(requestBody);
+const guardedStream = upstream.body!.pipeThrough(createSseGuardStream());
+const allowedModels = filterModelCatalog(openRouterModelsResponse);</code></pre>
+        </div>
+
+        <div id="tab-http" class="code-card tab-panel" role="tabpanel" hidden>
+          <div class="code-head">
+            <span>declaudekit/tool (Edge &amp; Express)</span>
+            <button type="button" class="copy-btn" data-copy-target="code-http">Copy</button>
+          </div>
+          <pre><code id="code-http">import { createFetchGuard, createExpressMiddleware } from 'declaudekit/tool';
+
+// Workers / Next.js / Deno / Bun
+export const GET = createFetchGuard(async () => new Response('ok'));
+
+// Express / Connect / Fastify
+app.use(createExpressMiddleware()); // Returns HTTP 403 JSON on Claude match</code></pre>
+        </div>
+
+        <div id="tab-harness" class="code-card tab-panel" role="tabpanel" hidden>
+          <div class="code-head">
+            <span>declaudekit/harness</span>
+            <button type="button" class="copy-btn" data-copy-target="code-harness">Copy</button>
+          </div>
+          <pre><code id="code-harness">import { inspectEnvironment, inspectGitCommit } from 'declaudekit/harness';
+
+if (inspectEnvironment().blocked) {
+  throw new Error('Claude Code environment detected in CI');
+}
+
+const commitCheck = inspectGitCommit(commitMessage, authorEmail);
+if (commitCheck.blocked) {
+  throw new Error(commitCheck.reason);
+}</code></pre>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>deClaudeKit</strong> · Licensed under
+          <a href="https://github.com/the-shop/mitnc" target="_blank" rel="noopener noreferrer">MIT + NO CLAUDE (MITNC-1.0)</a>
+        </p>
+        <p class="footer-links">
+          <a href="https://github.com/tomkubik/deClaudeKit" target="_blank" rel="noopener noreferrer">Repository</a>
+          <a href="https://github.com/tomkubik/deClaudeKit/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>
+          <a href="https://github.com/tomkubik/deClaudeKit/blob/main/rules/rules.v1.json" target="_blank" rel="noopener noreferrer">rules.v1.json</a>
+        </p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>

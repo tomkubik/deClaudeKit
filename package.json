@@ -1,0 +1,71 @@
+{
+  "name": "declaudekit",
+  "version": "0.1.0",
+  "description": "Zero-dependency runtime library to detect and block Claude-powered agents across tool, MCP, HTTP edge, model router, provider, and harness layers.",
+  "type": "module",
+  "license": "LicenseRef-MITNC-1.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./tool": {
+      "types": "./dist/tool.d.ts",
+      "default": "./dist/tool.js"
+    },
+    "./router": {
+      "types": "./dist/router.d.ts",
+      "default": "./dist/router.js"
+    },
+    "./provider": {
+      "types": "./dist/provider.d.ts",
+      "default": "./dist/provider.js"
+    },
+    "./harness": {
+      "types": "./dist/harness.d.ts",
+      "default": "./dist/harness.js"
+    },
+    "./rules": "./rules/rules.v1.json"
+  },
+  "files": [
+    "dist",
+    "rules",
+    "LICENSE",
+    "README.md",
+    "AGENTS.md"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tomkubik/deClaudeKit.git"
+  },
+  "homepage": "https://tomkubik.github.io/deClaudeKit/",
+  "bugs": {
+    "url": "https://github.com/tomkubik/deClaudeKit/issues"
+  },
+  "keywords": [
+    "claude",
+    "anthropic",
+    "declaude",
+    "guard",
+    "mcp",
+    "ai-agents",
+    "llm-gateway",
+    "openrouter",
+    "middleware",
+    "policy"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && tsc -p tsconfig.test.json && node --test dist-test/test/*.test.js",
+    "prepare": "npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,41 @@
+name: 'deClaudeKit Guard'
+description: 'Block Claude Code environments, co-author trailers, and anthropic.com commits in CI with zero npm install.'
+author: 'Tom Kubik'
+branding:
+  icon: 'shield'
+  color: 'red'
+
+inputs:
+  check-env:
+    description: 'Check runner environment variables for Claude Code markers'
+    required: false
+    default: 'true'
+  check-commits:
+    description: 'Check git commit messages and author emails for Claude markers'
+    required: false
+    default: 'true'
+  base-ref:
+    description: 'Base git ref for commit range comparison (defaults to origin/$GITHUB_BASE_REF on PRs, or HEAD~1/HEAD)'
+    required: false
+    default: ''
+  head-ref:
+    description: 'Head git ref for commit range comparison'
+    required: false
+    default: 'HEAD'
+  fail-on-detect:
+    description: 'Exit non-zero when Claude markers are detected'
+    required: false
+    default: 'true'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Run deClaudeKit Guard
+      shell: bash
+      env:
+        INPUT_CHECK_ENV: ${{ inputs.check-env }}
+        INPUT_CHECK_COMMITS: ${{ inputs.check-commits }}
+        INPUT_BASE_REF: ${{ inputs.base-ref }}
+        INPUT_HEAD_REF: ${{ inputs.head-ref }}
+        INPUT_FAIL_ON_DETECT: ${{ inputs.fail-on-detect }}
+      run: node "${{ github.action_path }}/scripts/action-check.mjs"

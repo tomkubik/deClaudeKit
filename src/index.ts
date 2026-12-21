@@ -42,6 +42,11 @@ import {
 } from './provider.js';
 import { inspectEnvironment, inspectGitCommit } from './harness.js';
 import {
+  startProxyServer,
+  type ProxyOptions,
+  type ProxyServerHandle,
+} from './proxy.js';
+import {
   DeclaudeError,
   type Boundary,
   type CompiledRules,
@@ -166,6 +171,7 @@ export {
   detectProviderResponse,
   inspectGitCommit,
   inspectEnvironment,
+  startProxyServer,
 };
 
 export type {
@@ -191,4 +197,6 @@ export type {
   RouterResponseBody,
   ProviderRequestInput,
   ProviderResponseInput,
+  ProxyOptions,
+  ProxyServerHandle,
 };

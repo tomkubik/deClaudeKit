@@ -1,11 +1,14 @@
 {
   "name": "declaudekit",
-  "version": "0.1.0",
-  "description": "Zero-dependency runtime library to detect and block Claude-powered agents across tool, MCP, HTTP edge, model router, provider, and harness layers.",
+  "version": "0.2.0",
+  "description": "Zero-dependency runtime library, framework adapters, reverse proxy, CLI, and GitHub Action to detect and block Claude-powered agents.",
   "type": "module",
   "license": "LicenseRef-MITNC-1.0",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "declaudekit": "./dist/cli.js"
+  },
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
@@ -27,11 +30,35 @@
       "types": "./dist/harness.d.ts",
       "default": "./dist/harness.js"
     },
+    "./proxy": {
+      "types": "./dist/proxy.d.ts",
+      "default": "./dist/proxy.js"
+    },
+    "./adapters/mcp-sdk": {
+      "types": "./dist/adapters/mcp-sdk.d.ts",
+      "default": "./dist/adapters/mcp-sdk.js"
+    },
+    "./adapters/nextjs": {
+      "types": "./dist/adapters/nextjs.d.ts",
+      "default": "./dist/adapters/nextjs.js"
+    },
+    "./adapters/hono": {
+      "types": "./dist/adapters/hono.d.ts",
+      "default": "./dist/adapters/hono.js"
+    },
+    "./adapters/fastify": {
+      "types": "./dist/adapters/fastify.d.ts",
+      "default": "./dist/adapters/fastify.js"
+    },
     "./rules": "./rules/rules.v1.json"
   },
   "files": [
     "dist",
     "rules",
+    "scripts",
+    "templates",
+    "Dockerfile",
+    "action.yml",
     "LICENSE",
     "README.md",
     "AGENTS.md"
@@ -54,7 +81,9 @@
     "llm-gateway",
     "openrouter",
     "middleware",
-    "policy"
+    "policy",
+    "proxy",
+    "github-action"
   ],
   "engines": {
     "node": ">=18.0.0"

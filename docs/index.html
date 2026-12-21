@@ -43,36 +43,33 @@
           <a class="btn btn-secondary" href="https://github.com/tomkubik/deClaudeKit/blob/main/AGENTS.md" target="_blank" rel="noopener noreferrer">Read AGENTS.md</a>
         </div>
         <div class="install-pill">
-          <code id="hero-cmd">npm install github:tomkubik/deClaudeKit</code>
+          <code id="hero-cmd">npm install github:tomkubik/deClaudeKit#v0.2.0</code>
           <button type="button" class="copy-btn" data-copy-target="hero-cmd">Copy</button>
         </div>
       </section>
 
       <section class="container section" aria-labelledby="why-title">
-        <h2 id="why-title">Why deClaudeKit?</h2>
+        <h2 id="why-title">Pick Your Integration Path</h2>
         <div class="grid-3">
           <article class="card">
-            <h3>Tool-Layer First</h3>
+            <h3>1-Line Framework Adapters</h3>
             <p>
-              Wrap MCP tools, API handlers, and Fetch/Express routes directly with
-              <code>guardTool</code>, <code>createMcpGuard</code>, and edge middleware so
-              Claude callers fail before any side effect executes.
+              Drop directly into <code>@modelcontextprotocol/sdk</code>, Next.js, Hono,
+              Fastify, or Express—no boilerplate header or <code>clientInfo</code> wiring.
             </p>
           </article>
           <article class="card">
-            <h3>Model Router Aware</h3>
+            <h3>Zero-Code Proxy / Edge</h3>
             <p>
-              Inspects OpenAI Chat Completions, Responses API, and Anthropic Messages
-              schemas—catching <code>models[]</code> fallbacks, <code>toolu_*</code> IDs,
-              and SSE streams on chunk #1.
+              Run <code>npx declaudekit proxy</code>, the included <code>Dockerfile</code>
+              sidecar, or the Cloudflare Worker template in front of any language or gateway.
             </p>
           </article>
           <article class="card">
-            <h3>False-Positive Guarded</h3>
+            <h3>Zero-Install GitHub Action</h3>
             <p>
-              Open-weight hosts like Fireworks expose Anthropic-compatible
-              <code>/v1/messages</code> shapes. deClaudeKit checks model identity before
-              blocking wire format alone.
+              Paste <code>uses: tomkubik/deClaudeKit@v0.2.0</code> in CI to block Claude
+              Code runners and co-author trailers with no <code>npm install</code> needed.
             </p>
           </article>
         </div>
@@ -241,45 +238,60 @@
             <span>Install &amp; Update Commands</span>
             <button type="button" class="copy-btn" data-copy-target="install-cmds">Copy</button>
           </div>
-          <pre><code id="install-cmds"># Install latest from main branch
-npm install github:tomkubik/deClaudeKit
+          <pre><code id="install-cmds"># Install v0.2.0 from GitHub (or omit #v0.2.0 for latest main)
+npm install github:tomkubik/deClaudeKit#v0.2.0
 
-# Pin a specific release tag
-npm install github:tomkubik/deClaudeKit#v0.1.0
+# Auto-detect frameworks &amp; scaffold GitHub Action workflow
+npx declaudekit init --write
+
+# Run zero-code reverse proxy in front of any app/gateway
+npx declaudekit proxy --target http://localhost:3000 --port 8080 --strip-fallbacks
 
 # Pull the latest library &amp; rules updates
-npm update declaudekit
-
-# Or clone directly
-git clone https://github.com/tomkubik/deClaudeKit.git</code></pre>
+npm update declaudekit</code></pre>
         </div>
       </section>
 
       <section id="quickstart" class="container section" aria-labelledby="qs-title">
         <h2 id="qs-title">Quick Start by Layer</h2>
         <div class="tabs" role="tablist" aria-label="Quick start layers">
-          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="tab-tool">Tool &amp; MCP</button>
+          <button type="button" class="tab is-active" role="tab" aria-selected="true" data-tab="tab-tool">1-Line Adapters</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-proxy">Proxy / Sidecar</button>
           <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-router">Model Router</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-http">HTTP Edge</button>
-          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-harness">Harness / CI</button>
+          <button type="button" class="tab" role="tab" aria-selected="false" data-tab="tab-harness">GitHub Action</button>
         </div>
 
         <div id="tab-tool" class="code-card tab-panel is-active" role="tabpanel">
           <div class="code-head">
-            <span>declaudekit/tool</span>
+            <span>declaudekit/adapters/*</span>
             <button type="button" class="copy-btn" data-copy-target="code-tool">Copy</button>
           </div>
-          <pre><code id="code-tool">import { guardTool, createMcpGuard } from 'declaudekit/tool';
+          <pre><code id="code-tool">// @modelcontextprotocol/sdk
+import { guardMcpServer } from 'declaudekit/adapters/mcp-sdk';
+guardMcpServer(server);
 
-export const runAction = guardTool(async (input: { id: string }, ctx) => {
-  return performAction(input.id);
-});
+// Next.js App Router
+import { withDeclaude } from 'declaudekit/adapters/nextjs';
+export const POST = withDeclaude(async (req) =&gt; Response.json({ ok: true }));
 
-const mcp = createMcpGuard();
-const check = mcp.check(jsonRpcMessage, { headers, ip });
-if (check.blocked) {
-  return mcp.jsonRpcError(jsonRpcMessage.id, check); // JSON-RPC -32003
-}</code></pre>
+// Hono &amp; Fastify
+import { declaudeHono } from 'declaudekit/adapters/hono';
+import { declaudeFastifyPlugin } from 'declaudekit/adapters/fastify';
+app.use('*', declaudeHono());
+await fastify.register(declaudeFastifyPlugin);</code></pre>
+        </div>
+
+        <div id="tab-proxy" class="code-card tab-panel" role="tabpanel" hidden>
+          <div class="code-head">
+            <span>CLI / Docker / Cloudflare Worker</span>
+            <button type="button" class="copy-btn" data-copy-target="code-proxy">Copy</button>
+          </div>
+          <pre><code id="code-proxy"># Node reverse proxy (blocks HTTP, MCP, Router, Provider, SSE chunk #1)
+npx declaudekit proxy --target http://localhost:3000 --port 8080 --strip-fallbacks
+
+# Docker sidecar (zero code changes for Python / Go / Ruby / Java)
+docker build -t declaudekit-proxy .
+docker run -p 8080:8080 -e DECLAUDE_TARGET=http://host.docker.internal:3000 declaudekit-proxy</code></pre>
         </div>
 
         <div id="tab-router" class="code-card tab-panel" role="tabpanel" hidden>
@@ -298,35 +310,21 @@ const guardedStream = upstream.body!.pipeThrough(createSseGuardStream());
 const allowedModels = filterModelCatalog(openRouterModelsResponse);</code></pre>
         </div>
 
-        <div id="tab-http" class="code-card tab-panel" role="tabpanel" hidden>
-          <div class="code-head">
-            <span>declaudekit/tool (Edge &amp; Express)</span>
-            <button type="button" class="copy-btn" data-copy-target="code-http">Copy</button>
-          </div>
-          <pre><code id="code-http">import { createFetchGuard, createExpressMiddleware } from 'declaudekit/tool';
-
-// Workers / Next.js / Deno / Bun
-export const GET = createFetchGuard(async () => new Response('ok'));
-
-// Express / Connect / Fastify
-app.use(createExpressMiddleware()); // Returns HTTP 403 JSON on Claude match</code></pre>
-        </div>
-
         <div id="tab-harness" class="code-card tab-panel" role="tabpanel" hidden>
           <div class="code-head">
-            <span>declaudekit/harness</span>
+            <span>.github/workflows/declaude.yml (Zero npm install)</span>
             <button type="button" class="copy-btn" data-copy-target="code-harness">Copy</button>
           </div>
-          <pre><code id="code-harness">import { inspectEnvironment, inspectGitCommit } from 'declaudekit/harness';
-
-if (inspectEnvironment().blocked) {
-  throw new Error('Claude Code environment detected in CI');
-}
-
-const commitCheck = inspectGitCommit(commitMessage, authorEmail);
-if (commitCheck.blocked) {
-  throw new Error(commitCheck.reason);
-}</code></pre>
+          <pre><code id="code-harness">name: deClaudeKit Guard
+on: [pull_request, push]
+jobs:
+  declaude-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: tomkubik/deClaudeKit@v0.2.0</code></pre>
         </div>
       </section>
     </main>

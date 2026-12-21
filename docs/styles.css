@@ -278,6 +278,26 @@ textarea {
   color: var(--muted);
 }
 
+/* Demo Video */
+.demo-section {
+  padding: 0 1.25rem 2.75rem;
+}
+
+.demo-frame {
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #090611;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background: #090611;
+}
+
 /* Sections */
 .section {
   padding: 2.75rem 1.25rem;

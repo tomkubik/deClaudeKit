@@ -75,6 +75,13 @@ async function copyText(text) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Respect prefers-reduced-motion on autoplay demo video
+  const demoVideo = document.getElementById('demo-video');
+  if (demoVideo && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
+    demoVideo.removeAttribute('autoplay');
+    demoVideo.pause();
+  }
+
   // Provider table tier filter
   const filterButtons = document.querySelectorAll('.filter-btn');
   const rows = document.querySelectorAll('#provider-table tbody tr');

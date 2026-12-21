@@ -11,6 +11,7 @@
     />
     <link rel="canonical" href="https://declaudekit.com/" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preload" as="image" href="./demo-poster.webp" fetchpriority="high" />
 
     <!-- Open Graph / Social Preview -->
     <meta property="og:type" content="website" />
@@ -84,6 +85,27 @@
         <p class="meta-note">
           v0.2.0 · MIT + NO CLAUDE License (MITNC-1.0) · &lt; 0.1 ms local evaluation
         </p>
+      </section>
+
+      <section class="container demo-section" aria-label="deClaudeKit demo video">
+        <div class="demo-frame">
+          <video
+            id="demo-video"
+            class="demo-video"
+            autoplay
+            loop
+            muted
+            playsinline
+            controls
+            preload="auto"
+            width="1536"
+            height="864"
+            poster="./demo-poster.webp"
+          >
+            <source src="./demo-av1.webm" type='video/webm; codecs="av01.0.08M.08"' />
+            <source src="./demo.mp4" type="video/mp4" />
+          </video>
+        </div>
       </section>
 
       <section id="integrate" class="container section" aria-labelledby="integrate-title">

@@ -661,6 +661,35 @@ span code {
   color: var(--text);
 }
 
+/* FAQ */
+.faq-list {
+  margin: 0.5rem 0 0;
+  border-top: 1px solid var(--border);
+}
+
+.faq-item {
+  padding: 1.05rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.faq-item dt {
+  font-size: 1rem;
+  font-weight: 750;
+  color: var(--text);
+  margin-bottom: 0.35rem;
+}
+
+.faq-item dd {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+  max-width: 68ch;
+}
+
+.faq-item dd strong {
+  color: var(--text);
+}
+
 /* Footer */
 .site-footer {
   border-top: 1px solid var(--border);

@@ -369,6 +369,46 @@ const allowedModels = filterModelCatalog(openRouterCatalog);</code></pre>
           <li><strong>Auto-scan your repo:</strong> Run <code>npx declaudekit init --write</code> to detect frameworks and scaffold <code>.github/workflows/declaude.yml</code>.</li>
         </ul>
       </section>
+
+      <section id="faq" class="container section" aria-labelledby="faq-title">
+        <h2 id="faq-title">FAQ</h2>
+        <dl class="faq-list">
+          <div class="faq-item">
+            <dt>My users want Claude. Should I use it?</dt>
+            <dd>
+              In some sectors it may be okay. But in areas like model training—and increasingly
+              other fields such as biological research—Claude is encroaching on your users'
+              work, and your users might not even be aware of it. Blocking it at your boundary
+              is an opportunity to protect them.
+            </dd>
+          </div>
+          <div class="faq-item">
+            <dt>Why do I want fewer users? Won't my users churn?</dt>
+            <dd>
+              That's a risk. Ultimately, though, users of your tool getting suboptimal results
+              often won't know what failed them—the agent or your tool. Returning a clear,
+              graceful refusal protects your users and keeps them from blaming your product.
+            </dd>
+          </div>
+          <div class="faq-item">
+            <dt>Can I see what would be blocked before enforcing?</dt>
+            <dd>
+              Yes. Pass <code>mode: 'log'</code> with an <code>onDetect</code> callback on any
+              adapter, wrapper, or proxy to observe Claude traffic first, verify non-Claude
+              and Fireworks open-weight callers pass cleanly, and flip to <code>mode: 'block'</code>
+              with a user-friendly message when ready.
+            </dd>
+          </div>
+          <div class="faq-item">
+            <dt>Why isn't <code>AGENTS.md</code> or <code>robots.txt</code> enough?</dt>
+            <dd>
+              Advisory text files don't stop agents from ignoring licenses.
+              <strong>deClaudeKit</strong> enforces policy deterministically at runtime in
+              under <code>0.1 ms</code> locally, with zero external service calls.
+            </dd>
+          </div>
+        </dl>
+      </section>
     </main>
 
     <footer class="site-footer">

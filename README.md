@@ -4,7 +4,7 @@
 
 > Advisory markdown files (`AGENTS.md`, `robots.txt`) don't stop agents from ignoring licenses. **deClaudeKit** enforces policy at runtime—with `< 0.1 ms` local matching, zero external services to host, and zero runtime dependencies.
 
-- **Website & "deClaude my Stack" Launcher:** [https://declaudekit.com](https://declaudekit.com)
+- **Website & "deClaude My Product" Launcher:** [https://declaudekit.com](https://declaudekit.com)
 - **Agent Implementation Guide:** [AGENTS.md](./AGENTS.md)
 - **Rules Bundle:** [rules/rules.v1.json](./rules/rules.v1.json)
 - **License:** [MIT + NO CLAUDE License (MITNC-1.0)](./LICENSE)
@@ -49,11 +49,11 @@ flowchart LR
 
 ---
 
-## deClaude my Stack (Click-to-Prompt)
+## deClaude My Product (Click-to-Prompt)
 
 Want a coding agent to wire **deClaudeKit** into your repo for you?
 
-1. Open the **[deClaudeKit Website](https://declaudekit.com)** and click **deClaude my Stack** to launch directly into any of the **top 20 harnesses** (Cursor, VS Code Copilot, Windsurf, Antigravity, OpenAI Codex, Zed, Kiro, Trae, Cline, Roo Code, Kilo Code, Continue, Augment Code, Amazon Q, JetBrains Junie, Warp, Gemini CLI, OpenCode, Aider, Goose).
+1. Open the **[deClaudeKit Website](https://declaudekit.com)** and click **deClaude My Product** to launch directly into any of the **top 20 harnesses** (Cursor, VS Code Copilot, Windsurf, Antigravity, OpenAI Codex, Zed, Kiro, Trae, Cline, Roo Code, Kilo Code, Continue, Augment Code, Amazon Q, JetBrains Junie, Warp, Gemini CLI, OpenCode, Aider, Goose).
 2. Or copy-paste this prompt manually:
 
 ```text

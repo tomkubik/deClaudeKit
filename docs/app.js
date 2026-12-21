@@ -153,7 +153,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // "deClaude my Stack" modal dialog
+  // "deClaude My Product" modal dialog
   const dialog = document.getElementById('declaude-dialog');
   const closeBtn = document.getElementById('close-dialog');
   const promptEl = document.getElementById('prompt-text');

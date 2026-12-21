@@ -1,48 +1,34 @@
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';
-import {
-  getAnalytics,
-  isSupported,
-  logEvent,
-} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-analytics.js';
+// Firebase Analytics (GA4) via official gtag.js using only the public Measurement ID.
+// Avoids embedding any Google AIzaSy API key in the public repository while sending
+// all page views and custom events directly to the Firebase Analytics dashboard.
+const MEASUREMENT_ID = 'G-EEHSHF7T14';
 
-const firebaseConfig = {
-  apiKey: 'AIzaSyB_76u2oaSytK866oWFhvjHlv5ecb7rGW8',
-  authDomain: 'declaudekit.firebaseapp.com',
-  projectId: 'declaudekit',
-  storageBucket: 'declaudekit.firebasestorage.app',
-  messagingSenderId: '294607573827',
-  appId: '1:294607573827:web:dc7ba7b1d9b75db57c55f6',
-  measurementId: 'G-EEHSHF7T14',
-};
+window.dataLayer = window.dataLayer || [];
+function gtag() {
+  window.dataLayer.push(arguments);
+}
+window.gtag = window.gtag || gtag;
 
-const pendingEvents = Array.isArray(window.__dkEventQueue)
-  ? window.__dkEventQueue
-  : [];
-
-let analyticsInstance = null;
+gtag('js', new Date());
+gtag('config', MEASUREMENT_ID);
 
 window.dkTrack = (eventName, params = {}) => {
-  if (analyticsInstance) {
-    try {
-      logEvent(analyticsInstance, eventName, params);
-    } catch {
-      // Ignore analytics transport errors (e.g., ad blockers)
-    }
-  } else {
-    pendingEvents.push([eventName, params]);
+  try {
+    gtag('event', eventName, params);
+  } catch {
+    // Ignore analytics errors (e.g., blocked by privacy extensions)
   }
 };
 
-(async () => {
-  try {
-    if (!(await isSupported())) return;
-    const app = initializeApp(firebaseConfig);
-    analyticsInstance = getAnalytics(app);
-    while (pendingEvents.length > 0) {
-      const [name, params] = pendingEvents.shift();
-      logEvent(analyticsInstance, name, params);
-    }
-  } catch {
-    // Analytics unavailable (e.g., blocked by privacy extension)
+// Flush any events queued before this script loaded
+if (Array.isArray(window.__dkEventQueue)) {
+  while (window.__dkEventQueue.length > 0) {
+    const [name, params] = window.__dkEventQueue.shift();
+    window.dkTrack(name, params);
   }
-})();
+}
+
+const script = document.createElement('script');
+script.async = true;
+script.src = `https://www.googletagmanager.com/gtag/js?id=${MEASUREMENT_ID}`;
+document.head.appendChild(script);

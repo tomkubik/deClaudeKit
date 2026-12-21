@@ -220,11 +220,20 @@ textarea {
 }
 
 .hero h1 {
-  margin: 0 0 1.1rem;
+  margin: 0 0 0.45rem;
   font-size: clamp(2.4rem, 6vw, 4.2rem);
   font-weight: 850;
   line-height: 1.03;
   letter-spacing: -0.04em;
+}
+
+.hero-sub {
+  margin: 0 0 1.25rem;
+  font-size: clamp(1.35rem, 2.8vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: var(--text);
 }
 
 .terracotta-once {

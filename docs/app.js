@@ -84,11 +84,29 @@ function track(eventName, params = {}) {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Respect prefers-reduced-motion on autoplay demo video
+  // Ensure demo video autoplays and loops continuously across all browsers
   const demoVideo = document.getElementById('demo-video');
-  if (demoVideo && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
-    demoVideo.removeAttribute('autoplay');
-    demoVideo.pause();
+  if (demoVideo) {
+    demoVideo.muted = true;
+    demoVideo.defaultMuted = true;
+    demoVideo.loop = true;
+    demoVideo.playsInline = true;
+
+    const ensurePlaying = () => {
+      if (demoVideo.paused) {
+        demoVideo.play().catch(() => {});
+      }
+    };
+
+    demoVideo.addEventListener('ended', () => {
+      demoVideo.currentTime = 0;
+      demoVideo.play().catch(() => {});
+    });
+    demoVideo.addEventListener('canplay', ensurePlaying);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) ensurePlaying();
+    });
+    ensurePlaying();
   }
 
   // Track outbound link clicks (GitHub repo, AGENTS.md, rules, license)
